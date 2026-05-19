@@ -1,6 +1,8 @@
-﻿using System;
+﻿using Microsoft.Extensions.DependencyInjection;
+using MyApp.Presentation.Views.Forms;
+using System;
 using System.Windows.Forms;
-using Microsoft.Extensions.DependencyInjection;
+using TodoApp.Presentation.Configuration;
 
 namespace MyApp.Presentation
 {
@@ -14,12 +16,11 @@ namespace MyApp.Presentation
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            
-            var provider = ServiceConfigurator.Configure();
-            var presenter = provider.GetRequiredService<Presenters.SampleItemPresenter>();
-            var form = provider.GetRequiredService<Views.Forms.SampleItemForm>();
 
-            // Run the main form after the presenter is initialized.
+            var provider = ServiceConfigurator.Configure();
+
+            var form = provider.GetRequiredService<TodoForm>();
+
             Application.Run(form);
         }
     }
