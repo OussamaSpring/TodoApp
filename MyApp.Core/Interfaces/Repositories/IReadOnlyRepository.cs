@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace MyApp.Core.Interfaces.Repositories
 {
@@ -8,17 +9,9 @@ namespace MyApp.Core.Interfaces.Repositories
     /// <typeparam name="T">The entity type managed by the repository.</typeparam>
     public interface IReadOnlyRepository<T> where T : class
     {
-        /// <summary>
-        /// Retrieves an entity by its identifier.
-        /// </summary>
-        /// <param name="id">The identifier of the entity.</param>
-        /// <returns>The matching entity, or <c>null</c> if none is found.</returns>
-        T GetById(int id);
+        Task<IEnumerable<T>> GetAllAsync();
 
-        /// <summary>
-        /// Retrieves all entities managed by the repository.
-        /// </summary>
-        /// <returns>An enumerable collection of entities.</returns>
-        IEnumerable<T> GetAll();
+        Task<T> GetByIdAsync(int id);
+
     }
 }

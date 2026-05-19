@@ -12,9 +12,5 @@ namespace MyApp.Core.Entities
         /// </summary>
         public int Id { get; set; }
 
-        /// <summary>
-        /// Gets or sets the timestamp when the entity was created.
-        /// </summary>
-        public DateTime CreatedOn { get; set; }
     }
 }
